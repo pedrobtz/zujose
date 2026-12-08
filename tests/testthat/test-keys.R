@@ -118,14 +118,12 @@ test_that("RSA, EC and X25519 keys are usable, and Ed25519 keys are kept", {
   ec <- as_jwk(rfc7520_key(1))
   expect_identical(ec$members$crv, "P-521")
   expect_true(ec$supported)
-  expect_null(ec$needs)
 
   ed <- as_jwk(paste0(
     '{"kty":"OKP","crv":"Ed25519","kid":"ed",',
     '"x":"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}'
   ))
   expect_false(ed$supported)
-  expect_null(ed$needs)
   expect_snapshot(print(ed))
 })
 
@@ -409,7 +407,7 @@ test_that("a key of unknown type prints as such", {
     print(as_jwk('{"kty":"foo","k":"AQID"}'))
     print(as_jwk('{"kty":"OCT","k":"AQID"}'))
   })
-  expect_null(as_jwk('{"kty":"foo"}')$needs)
+  expect_false(as_jwk('{"kty":"foo"}')$supported)
 })
 
 test_that("names on a key's kid, alg, use and key_ops are dropped (#120)", {

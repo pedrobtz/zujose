@@ -32,7 +32,7 @@ caller called.\tabular{lll}{
    \code{zujose_issuer_error} \tab \code{claim} \tab the token is not from this issuer \cr
    \code{zujose_subject_error} \tab \code{claim} \tab the token is not about this subject \cr
    \code{zujose_missing_claim_error} \tab \code{claim} \tab a required claim is absent \cr
-   \code{zujose_unsupported_error} \tab \code{algorithm}, \code{needs} \tab an algorithm needs a newer \code{zucrypt} than the one installed \cr
+   \code{zujose_unsupported_error} \tab \code{algorithm} \tab a JOSE algorithm zujose knows is not implemented in this version \cr
 }
 
 

@@ -1,9 +1,9 @@
-# unsupported algorithms name the zucrypt version they need
+# unsupported algorithms name the algorithm
 
     Code
       conditionMessage(err)
     Output
-      [1] "Algorithm \"RS256\" needs zucrypt (>= 0.1.1)."
+      [1] "Algorithm \"RS256\" is not implemented in this version of zujose."
 
 # argument errors say which argument is wrong
 

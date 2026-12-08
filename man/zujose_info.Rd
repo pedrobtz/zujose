@@ -2,22 +2,19 @@
 % Please edit documentation in R/algorithms.R
 \name{zujose_info}
 \alias{zujose_info}
-\title{Algorithms available in this installation}
+\title{Algorithms zujose supports}
 \usage{
 zujose_info()
 }
 \value{
 A data frame with columns \code{algorithm}, \code{kind} (\code{"signature"},
-\code{"key management"} or \code{"content encryption"}), \code{available}, and
-\code{zucrypt}, the zucrypt version the algorithm needs.
+\code{"key management"} or \code{"content encryption"}) and \code{available}.
 }
 \description{
-\code{zujose_info()} lists every JOSE algorithm zujose knows and whether it can
-be used here. An algorithm is available when this version of zujose
-implements it and the installed zucrypt provides what it needs: zucrypt is
-the version in the \code{zucrypt} column or later, or already exports the
-functions that version adds. Using one that
-is not raises \code{zujose_unsupported_error}.
+\code{zujose_info()} lists every JOSE algorithm zujose knows and whether this
+version of zujose implements it. zujose requires a zucrypt that provides
+every primitive it uses, so an implemented algorithm is always available.
+Using one that is not raises \code{zujose_unsupported_error}.
 }
 \examples{
 info <- zujose_info()

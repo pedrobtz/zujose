@@ -10,7 +10,7 @@
 #' is a key of a type zujose does not know. A string member is not read as
 #' JWK text or PEM. A key of a known type that zujose cannot
 #' use, such as an Ed25519 `OKP` key, is kept: it can be listed, selected
-#' and thumbprinted, and using it raises `zujose_unsupported_error`.
+#' and thumbprinted, but it never fits a token's algorithm.
 #'
 #' @param ... `jwk` and `jwk_set` objects, combined in order.
 #' @param x JWK Set text, a parsed JWK Set, or a `jwk_set`.
@@ -85,7 +85,7 @@ as_jwk_set <- function(x) {
   if (!is.list(entries) || !is.null(names(entries))) {
     abort_zujose("key", "A JWK Set must have a `keys` array.", call = call)
   }
-  known <- c("oct", names(key_type_zucrypt))
+  known <- implemented_key_types
   # RFC 7517 §5: each member of `keys` is a JWK object. A string is not
   # read as PEM or JWK text; it is skipped like any other bad entry (#44).
   keys <- lapply(entries, function(entry) {
@@ -193,7 +193,7 @@ format.jwk_set <- function(x, ...) {
           paste0(" ", encodeString(key$kid, quote = '"'))
         },
         if (!is.null(key$alg)) paste0(" ", key$alg),
-        if (!key$supported) " (not usable yet)"
+        if (!key$supported) " (not usable)"
       )
     },
     ""

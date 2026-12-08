@@ -44,7 +44,7 @@ practices.
 ## Installation
 
 zujose is not on CRAN yet. Install the development version from GitHub,
-which also installs the development version of zucrypt it needs:
+which also installs zuutf from GitHub until it is on CRAN:
 
 ``` r
 # install.packages("pak")

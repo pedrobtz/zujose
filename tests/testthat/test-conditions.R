@@ -45,14 +45,13 @@ test_that("decryption failures share one class and one message", {
   expect_named(raw_condition, c("message", "call"))
 })
 
-test_that("unsupported algorithms name the zucrypt version they need", {
+test_that("unsupported algorithms name the algorithm", {
   err <- expect_error(
-    abort_unsupported("RS256", "0.1.1"),
+    abort_unsupported("RS256"),
     class = "zujose_unsupported_error"
   )
   expect_s3_class(err, "zujose_error")
   expect_identical(err$algorithm, "RS256")
-  expect_identical(err$needs, "0.1.1")
   expect_snapshot(conditionMessage(err))
 })
 

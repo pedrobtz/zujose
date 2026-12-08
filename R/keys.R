@@ -6,10 +6,9 @@
 #   when absent;
 # * `k`: for an oct key, the secret as a raw vector;
 # * `members`: every other member as read, so that a key zujose cannot use
-#   (such as Ed25519, or a key type the installed zucrypt lacks) can still
-#   be listed, selected, written and thumbprinted;
-# * `supported`: whether the installed zujose can use the key, and `needs`,
-#   the zucrypt version that would make it usable.
+#   (such as Ed25519, or a key type it does not know) can still be listed,
+#   selected, written and thumbprinted;
+# * `supported`: whether zujose can use the key.
 
 # RFC 7517 §4.3.
 key_operations <- c(
@@ -26,11 +25,10 @@ key_operations <- c(
 # Members that hold secrets (RFC 7518 §6.2.2, §6.3.2, §6.4; RFC 8037 §2).
 private_members <- c("d", "p", "q", "dp", "dq", "qi", "oth", "k")
 
-# The zucrypt release each asymmetric key type needs. A type is usable when
-# this version of zujose implements it and the installed zucrypt provides it
-# (zucrypt_provides(), algorithms.R); otherwise it is read and kept, but not
-# used.
-key_type_zucrypt <- c(RSA = "0.1.1", EC = "0.1.1", OKP = "0.1.1")
+# The key types zujose implements. zucrypt (>= 0.1.1) provides RSA, the
+# NIST curves and X25519, so a key of one of these types is usable unless
+# it is an OKP key on another curve; any other key is read and kept, but
+# not used (#47).
 implemented_key_types <- c("oct", "RSA", "EC", "OKP")
 
 # The curves zujose uses: EC on the three NIST curves, OKP for X25519 only
@@ -148,23 +146,19 @@ jwk_generate <- function(
   key_ops = NULL
 ) {
   call <- sys.call()
-  if (!is_string(kty) || !kty %in% c("oct", names(key_type_zucrypt))) {
+  if (!is_string(kty) || !kty %in% implemented_key_types) {
     abort_zujose(
       "argument",
       "`kty` must be \"oct\", \"RSA\", \"EC\" or \"OKP\".",
       call = call
     )
   }
-  if (kty == "RSA" && key_type_usable("RSA")) {
+  if (kty == "RSA") {
     return(generate_rsa(size, crv, alg, kid, use, key_ops, call))
   }
-  # The curve is checked by generate_ec(); here only whether zucrypt has
-  # the key type at all.
-  if (kty %in% c("EC", "OKP") && key_type_usable(kty, "X25519")) {
+  # The curve is checked by generate_ec().
+  if (kty %in% c("EC", "OKP")) {
     return(generate_ec(kty, size, crv, alg, kid, use, key_ops, call))
-  }
-  if (kty != "oct") {
-    abort_unsupported(kty, key_type_zucrypt[[kty]], call = call)
   }
   if (!is.null(crv)) {
     abort_zujose("argument", "An `oct` key has no `crv`.", call = call)
@@ -374,15 +368,6 @@ new_jwk <- function(
     }
   }
   supported <- key_type_usable(kty, members[["crv"]])
-  # An OKP curve other than X25519 (Ed25519, X448) waits on no zucrypt
-  # version: the bundled library has none of them.
-  # An unknown key type waits on no zucrypt version either (#136).
-  needs <- if (
-    (kty %in% names(key_type_zucrypt)) &&
-      !(kty == "OKP" && !identical(members[["crv"]], "X25519"))
-  ) {
-    unname(key_type_zucrypt[[kty]])
-  }
   structure(
     list(
       kty = kty,
@@ -394,8 +379,7 @@ new_jwk <- function(
       k = k,
       members = members,
       bits = bits,
-      supported = supported,
-      needs = if (!supported) needs
+      supported = supported
     ),
     class = "jwk"
   )
@@ -527,7 +511,7 @@ jwk_to_key <- function(jwk, call, json = FALSE) {
     }
   }
 
-  bits <- if (kty == "RSA" && key_type_usable("RSA")) {
+  bits <- if (kty == "RSA") {
     check_rsa_jwk(members, call)
   } else if (
     kty %in% c("EC", "OKP") && key_type_usable(kty, members[["crv"]])
@@ -698,9 +682,6 @@ check_ec_jwk <- function(kty, members, call) {
 
 # A PEM key, through zucrypt: private first, then public.
 pem_to_key <- function(x, call) {
-  if (!key_type_usable("RSA")) {
-    abort_unsupported("PEM", key_type_zucrypt[["RSA"]], call = call)
-  }
   ck <- tryCatch(zucrypt::crypt_read_key(x), zucrypt_error = function(e) {
     tryCatch(zucrypt::crypt_read_pubkey(x), zucrypt_error = function(e) e)
   })
@@ -929,15 +910,13 @@ format.jwk <- function(x, ...) {
   if (!x$supported) {
     lines <- c(
       lines,
-      if (!x$kty %in% c("oct", names(key_type_zucrypt))) {
+      if (!x$kty %in% implemented_key_types) {
         "  ! not usable: unknown key type"
-      } else if (is.null(x$needs)) {
+      } else {
         sprintf(
           "  ! not usable: zujose has no %s",
           x$members[["crv"]] %||% x$kty
         )
-      } else {
-        sprintf("  ! not usable yet: needs zucrypt (>= %s)", x$needs)
       }
     )
   }
@@ -953,15 +932,10 @@ print.jwk <- function(x, ...) {
 # zucrypt keys ------------------------------------------------------------
 
 key_type_usable <- function(kty, crv = NULL) {
-  if (kty == "oct") {
-    return(TRUE)
+  if (kty == "OKP") {
+    return(identical(crv, "X25519"))
   }
-  if (kty == "OKP" && !identical(crv, "X25519")) {
-    return(FALSE)
-  }
-  installed <- utils::packageVersion("zucrypt")
-  (kty %in% implemented_key_types) &&
-    zucrypt_provides(key_type_zucrypt[[kty]], installed)
+  kty %in% implemented_key_types
 }
 
 # RSA. The JWK members hold the key; a zucrypt key object is built from
