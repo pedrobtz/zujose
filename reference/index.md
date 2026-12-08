@@ -58,6 +58,6 @@
 - [`jose_limits()`](https://pedrobtz.github.io/zujose/reference/jose_limits.md)
   : Resource limits for untrusted tokens
 - [`zujose_info()`](https://pedrobtz.github.io/zujose/reference/zujose_info.md)
-  : Algorithms available in this installation
+  : Algorithms zujose supports
 - [`zujose_error`](https://pedrobtz.github.io/zujose/reference/zujose_error.md)
   : Conditions raised by zujose

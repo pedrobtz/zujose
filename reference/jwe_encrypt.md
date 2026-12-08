@@ -101,7 +101,7 @@ Other implementations cap `p2c` lower when they decrypt: Python's
 jwcrypto at 16 384 and JavaScript's `jose` at 10 000 by default. A token
 for them needs `header = list(p2c = 10000)` or less, as in the example;
 the default stays high because the iteration count is a
-password-protected token's only defence against offline guessing.
+password-protected token's only defense against offline guessing.
 
 ## See also
 
@@ -113,7 +113,7 @@ password-protected token's only defence against offline guessing.
 key <- jwk_generate("oct", alg = "A128KW", kid = "kek")
 token <- jwe_encrypt("secret", key)
 token
-#> [1] "eyJhbGciOiJBMTI4S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2Iiwia2lkIjoia2VrIn0.NyNO276htSjtRphwrl_xrpiNK0P5cT_e6I7CCjzNCxDdkwb1wZyw_w.gSGSDXB4zdQBOf_eKfLJuw.omp52lE6iP5tB5sVLW7Vqw.zIpSKkS1gEwBcMSUrF8iBA"
+#> [1] "eyJhbGciOiJBMTI4S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2Iiwia2lkIjoia2VrIn0.K7kgQhHmfdtaSGtt-nBW59aa8r48kIow6SGbhpfePnF4oUmCzjfFDw.Zjp6Nv9ZL_xiu0cRLOkozw.VGHqGAh8n8HqchHTA7yvbw.9uD-qw0h-974ZIXBhw1-tg"
 jwe_decrypt(token, key, algorithms = "A128KW", encryptions = "A128CBC-HS256")
 #> <jwe_decrypted> A128KW with A128CBC-HS256, key "kek"
 #> Header:

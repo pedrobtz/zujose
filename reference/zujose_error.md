@@ -33,7 +33,7 @@ function the caller called.
 | `zujose_issuer_error` | `claim` | the token is not from this issuer |
 | `zujose_subject_error` | `claim` | the token is not about this subject |
 | `zujose_missing_claim_error` | `claim` | a required claim is absent |
-| `zujose_unsupported_error` | `algorithm`, `needs` | an algorithm needs a newer `zucrypt` than the one installed |
+| `zujose_unsupported_error` | `algorithm` | a JOSE algorithm zujose knows is not implemented in this version |
 
 The last six inherit from `zujose_claim_error`, so a caller can catch
 every claim failure at once or one cause.
@@ -56,5 +56,5 @@ tryCatch(
     paste("expired at", format(e$time, tz = "UTC"))
   }
 )
-#> [1] "expired at 2026-11-12 22:06:39"
+#> [1] "expired at 2026-12-08 15:45:14"
 ```
