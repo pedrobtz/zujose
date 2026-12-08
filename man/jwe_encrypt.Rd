@@ -81,7 +81,7 @@ implementations cap \code{p2c} lower when they decrypt: Python's jwcrypto at
 16 384 and JavaScript's \code{jose} at 10 000 by default. A token for them
 needs \code{header = list(p2c = 10000)} or less, as in the example; the
 default stays high because the iteration count is a password-protected
-token's only defence against offline guessing.
+token's only defense against offline guessing.
 }
 \examples{
 key <- jwk_generate("oct", alg = "A128KW", kid = "kek")

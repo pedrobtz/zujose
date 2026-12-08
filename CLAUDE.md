@@ -38,13 +38,12 @@ build the zucrypt key for each operation. Stage 10 added the README, the
 pkgdown articles (Get started, migrating from `jose`, the JWKS resolver)
 and the JWE oracle. Next is Stage 11, Full CI. The
 roadmap in `.agents/roadmap.md` takes it to v0.1.0. The design's release
-gate (§11.2) holds the CRAN submission until `zuutf` and `zucrypt` (>= 0.1.1)
-are on CRAN. `zucrypt` 0.1.1 carries everything zujose uses beyond HMAC
-and AES-CBC: randomness, SHA-2, AES-GCM and PBKDF2 (zucrypt Stage 14a),
-RSA (15a) and the curves (16a). Until it is on CRAN they come from
-`zucrypt`'s development version (`Remotes: pedrobtz/zucrypt`); when its
-`main` reaches `Version: 0.1.1`, raise `Imports` to `zucrypt (>= 0.1.1)`
-(#47).
+gate (§11.2) holds the CRAN submission until `zuutf` is on CRAN, after
+which `Remotes: pedrobtz/zuutf` goes. `Imports` requires `zucrypt (>=
+0.1.1)`, on CRAN since 2026-12-01, which carries every primitive zujose
+uses, so no algorithm depends on the installed zucrypt and nothing checks
+its version (#47). The one key zujose reads but cannot use is an `OKP`
+key on a curve other than X25519, such as Ed25519.
 
 ## Stage tracking
 

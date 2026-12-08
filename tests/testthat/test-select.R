@@ -101,23 +101,34 @@ test_that("no fitting key in a set is a key error", {
   )
 })
 
-test_that("keys zujose cannot use yet raise zujose_unsupported_error", {
-  # With a zucrypt that lacks the curve functions, EC keys are read and kept
-  # but not usable.
-  local_mocked_bindings(zucrypt_provides = function(version, installed) {
-    version != "0.1.1"
-  })
-  set <- as_jwk_set(rfc7520_jwks())
-  err <- expect_error(
+test_that("a key zujose cannot use never fits a token", {
+  # An Ed25519 key is read and kept, but no algorithm admits it.
+  ed <- as_jwk(paste0(
+    '{"kty":"OKP","crv":"Ed25519","kid":"ed",',
+    '"x":"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}'
+  ))
+  expect_false(ed$supported)
+  expect_error(
     resolve_keys(
-      set,
-      list(alg = "ES512", kid = "bilbo.baggins@hobbiton.example"),
+      jwk_set(ed),
+      list(alg = "ECDH-ES", kid = "ed"),
+      "decrypt",
+      jose_limits()
+    ),
+    class = "zujose_key_error"
+  )
+  # Should one get past key_fits(), it is still refused before any crypto.
+  ec <- as_jwk(rfc7520_key(1))
+  ec$supported <- FALSE
+  expect_error(
+    resolve_keys(
+      jwk_set(ec),
+      list(alg = "ES512", kid = ec$kid),
       "verify",
       jose_limits()
     ),
-    class = "zujose_unsupported_error"
+    class = "zujose_key_error"
   )
-  expect_identical(err$needs, "0.1.1")
 })
 
 test_that("more fitting keys than limits$keys is a key error", {

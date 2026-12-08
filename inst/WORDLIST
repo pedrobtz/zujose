@@ -12,15 +12,20 @@ ECDSA
 GCM
 HMAC
 JWE
+JWE's
 JWK
+JWK's
 JWKS
 JWKs
 JWS
+JWS's
 JWT
 JWT's
 JWTs
 KDF
 Lifecycle
+MiB
+NUL
 NumericDate
 OAEP
 OAuth
@@ -34,6 +39,7 @@ PSS
 PyJWT
 README
 RSA
+SHA
 SubjectPublicKeyInfo
 ciphertext
 cryptographic
@@ -42,6 +48,7 @@ decrypted
 decrypting
 decrypts
 doi
+fuzzer
 httr
 jose
 jose's
@@ -49,6 +56,7 @@ jwcrypto
 jwcrypto's
 openssl
 plaintext
+recursing
 thumbprinted
 unencoded
 unpadded
@@ -58,3 +66,5 @@ workspaces
 zucrypt
 zucrypt's
 zujose's
+zujson
+zuutf

@@ -35,7 +35,7 @@
 #' 16 384 and JavaScript's `jose` at 10 000 by default. A token for them
 #' needs `header = list(p2c = 10000)` or less, as in the example; the
 #' default stays high because the iteration count is a password-protected
-#' token's only defence against offline guessing.
+#' token's only defense against offline guessing.
 #'
 #' @param plaintext The plaintext: a raw vector, or a single string taken
 #'   as UTF-8 text.

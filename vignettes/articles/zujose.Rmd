@@ -296,8 +296,8 @@ of signatures or recipients and the PBES2 iteration count against
 `jose_limits()` before decoding anything. The defaults suit ordinary
 tokens; raise them only for a source you trust.
 
-`zujose_info()` lists every algorithm and whether the installed zucrypt
-provides it:
+`zujose_info()` lists every algorithm zujose knows and whether it
+implements it:
 
 ```{r}
 head(zujose_info())

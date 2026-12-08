@@ -2,9 +2,10 @@
 
 This is a new submission.
 
-<!-- Before submitting (release gate, design §11.2): zuutf and zucrypt
-(>= 0.5.0) are on CRAN, `Remotes:` is dropped from DESCRIPTION, and the
-version is 0.1.0. Fill in the full-run link below on the release commit. -->
+<!-- Before submitting (release gate, design §11.2): zuutf is on CRAN,
+`Remotes:` is dropped from DESCRIPTION, and the version is 0.1.0. zucrypt
+(>= 0.1.1) is on CRAN since 2026-12-01. Fill in the full-run link below on
+the release commit. -->
 
 ## R CMD check results
 

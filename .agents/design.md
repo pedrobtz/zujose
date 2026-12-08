@@ -613,11 +613,11 @@ when the named `zucrypt` stage has merged on its `main`.
 2. `zucrypt` (>= 0.1.1) is on CRAN, with randomness, AES-GCM, PBKDF2,
    RSA, PSS, OAEP with SHA-256, ECDSA, ECDH and X25519, so Stages 6–8
    can ship. (It read `>= 0.5.0` before `zucrypt`'s 2026-11-12
-   re-plan; see section 3.)
+   re-plan; see section 3.) Met: `zucrypt` 0.1.1 was published on
+   2026-12-01, and `Imports` requires it (#47).
 3. Zero cookbook vectors skip on the release leg.
 
-Until then the package is usable from GitHub with the subset that
-`zujose_info()` reports. If `zucrypt` declines tranche 3 or 4, the gate
+Until then the package is usable from GitHub. If `zucrypt` declines tranche 3 or 4, the gate
 does not quietly lower itself: the maintainer decides between a
 symmetric-only release and waiting (open question 2).
 

@@ -37,8 +37,8 @@ jobs:
          {"os": "ubuntu-latest", "r": "release"},
          {"os": "ubuntu-latest", "r": "oldrel-1"}]
 
-      # CRAN's NOSUGGESTS flavor: only hard dependencies installed. Suggests
-      # are jose and testthat; a test reaching for jose without
+      # CRAN's NOSUGGESTS flavor: only hard dependencies installed. The one
+      # Suggests is testthat; a test reaching for another package without
       # skip_if_not_installed() fails here and nowhere else.
       nosuggests: true
 

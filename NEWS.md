@@ -1,5 +1,13 @@
 # zujose 0.0.0.9000
 
+* zujose requires zucrypt (>= 0.1.1), now on CRAN, which provides every
+  primitive zujose uses. `zujose_info()` no longer checks the installed
+  zucrypt and drops its `zucrypt` column; `available` says whether zujose
+  implements an algorithm. `zujose_unsupported_error` drops its `needs`
+  field, and a key no longer records the zucrypt version it needs. An
+  Ed25519 key, which zujose reads but cannot use, prints as not usable and
+  never fits a token's algorithm (#45, #47).
+
 * `jwt_decode()` unwraps one level of nesting only, a signed JWT inside a
   JWE, with a separate allow-list for each layer: `decrypt` for the JWE,
   and `key` and `algorithms` for the signature. A signed JWT inside a

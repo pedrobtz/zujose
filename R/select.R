@@ -84,9 +84,14 @@ resolve_keys <- function(key, header, operation, limits, call = NULL) {
     check_key_arg(key, call)
   }
 
+  # key_fits() admits no key zujose cannot use; this guards the crypto.
   usable <- Filter(function(k) k$supported, candidates)
   if (length(usable) == 0L) {
-    abort_unsupported(alg, candidates[[1]]$needs, call = call)
+    abort_zujose(
+      "key",
+      "No key zujose can use fits the token's algorithm.",
+      call = call
+    )
   }
   if (length(usable) > limits$keys) {
     abort_zujose(

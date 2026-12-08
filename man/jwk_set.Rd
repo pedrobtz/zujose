@@ -29,7 +29,7 @@ well-formed JWK object is ignored rather than failing the whole set, as
 is a key of a type zujose does not know. A string member is not read as
 JWK text or PEM. A key of a known type that zujose cannot
 use, such as an Ed25519 \code{OKP} key, is kept: it can be listed, selected
-and thumbprinted, and using it raises \code{zujose_unsupported_error}.
+and thumbprinted, but it never fits a token's algorithm.
 }
 \examples{
 set <- jwk_set(
