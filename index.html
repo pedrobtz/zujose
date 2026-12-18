@@ -75,18 +75,25 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>zujose is not on CRAN yet. Install the development version from GitHub, which also installs zuutf from GitHub until it is on CRAN:</p>
+<p>zujose is on <a href="https://pedrobtz.r-universe.dev/zujose" class="external-link">r-universe</a>. Install it, with its dependencies, from there:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
+<span>  <span class="st">"zujose"</span>,</span>
+<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://pedrobtz.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Or with pak:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"pedrobtz/zujose"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/repo_add.html" class="external-link">repo_add</a></span><span class="op">(</span>pedrobtz <span class="op">=</span> <span class="st">"https://pedrobtz.r-universe.dev"</span><span class="op">)</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"zujose"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
 </h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pedrobtz/zujose" class="external-link">zujose</a></span><span class="op">)</span></span></code></pre></div>
 <p>An API that issues its own tokens needs a key. This one is a random 256-bit HMAC key, meant for <code>HS256</code> only:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">key</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/jwk_generate.html">jwk_generate</a></span><span class="op">(</span><span class="st">"oct"</span>, alg <span class="op">=</span> <span class="st">"HS256"</span>, kid <span class="op">=</span> <span class="st">"api-2026"</span><span class="op">)</span></span>
 <span><span class="va">key</span></span>
 <span><span class="co">#&gt; &lt;jwk&gt; oct, 256 bits</span></span>
@@ -94,7 +101,7 @@
 <span><span class="co">#&gt;   alg HS256</span></span>
 <span><span class="co">#&gt;   private: yes (not shown)</span></span></code></pre></div>
 <p>Sign a set of claims as a JWT that expires in an hour:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">jwt</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/jwt_encode.html">jwt_encode</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>sub <span class="op">=</span> <span class="st">"user-17"</span>, aud <span class="op">=</span> <span class="st">"orders-api"</span><span class="op">)</span>,</span>
 <span>  <span class="va">key</span>,</span>
@@ -103,26 +110,26 @@
 <span><span class="va">jwt</span></span>
 <span><span class="co">#&gt; [1] "eyJhbGciOiJIUzI1NiIsImtpZCI6ImFwaS0yMDI2IiwidHlwIjoiSldUIn0.eyJzdWIiOiJ1c2VyLTE3IiwiYXVkIjoib3JkZXJzLWFwaSIsImV4cCI6MTc5MzcyMjM2MiwiaWF0IjoxNzkzNzE4NzYyfQ.PMjRsBHiZRKEaay3BqEdThCQnP-6c34Xoud6ZnfaVcA"</span></span></code></pre></div>
 <p>To check it, name the algorithm and the audience you accept. The result is the claims, with the times as <code>POSIXct</code>:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">claims</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/jwt_decode.html">jwt_decode</a></span><span class="op">(</span><span class="va">jwt</span>, <span class="va">key</span>, algorithms <span class="op">=</span> <span class="st">"HS256"</span>, audience <span class="op">=</span> <span class="st">"orders-api"</span><span class="op">)</span></span>
 <span><span class="va">claims</span><span class="op">$</span><span class="va">sub</span></span>
 <span><span class="co">#&gt; [1] "user-17"</span></span>
 <span><span class="va">claims</span><span class="op">$</span><span class="va">exp</span></span>
 <span><span class="co">#&gt; [1] "2026-11-03 16:12:42 UTC"</span></span></code></pre></div>
 <p>A token meant for another service is refused:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/jwt_decode.html">jwt_decode</a></span><span class="op">(</span><span class="va">jwt</span>, <span class="va">key</span>, algorithms <span class="op">=</span> <span class="st">"HS256"</span>, audience <span class="op">=</span> <span class="st">"billing-api"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Error in `jwt_decode()`:</span></span>
 <span><span class="co">#&gt; ! The token is not for this `audience`.</span></span></code></pre></div>
 <p>Each failure has a class of its own, so code can catch one cause without reading the message:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="reference/jwt_decode.html">jwt_decode</a></span><span class="op">(</span><span class="va">jwt</span>, <span class="va">key</span>, algorithms <span class="op">=</span> <span class="st">"HS256"</span>, audience <span class="op">=</span> <span class="st">"billing-api"</span><span class="op">)</span>,</span>
 <span>  zujose_audience_error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="st">"403: wrong audience"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "403: wrong audience"</span></span></code></pre></div>
 <p>Encryption takes a key of its own, because a key fits only the algorithms it is for. This one wraps the content key of a JWE with AES key wrap, and the content is encrypted with AES-GCM:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kek</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/jwk_generate.html">jwk_generate</a></span><span class="op">(</span><span class="st">"oct"</span>, alg <span class="op">=</span> <span class="st">"A256KW"</span><span class="op">)</span></span>
 <span><span class="va">jwe</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/jwe_encrypt.html">jwe_encrypt</a></span><span class="op">(</span><span class="st">"account 42: balance 100"</span>, <span class="va">kek</span>, enc <span class="op">=</span> <span class="st">"A256GCM"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/rawConversion.html" class="external-link">rawToChar</a></span><span class="op">(</span><span class="fu"><a href="reference/jwe_decrypt.html">jwe_decrypt</a></span><span class="op">(</span><span class="va">jwe</span>, <span class="va">kek</span>, <span class="st">"A256KW"</span>, <span class="st">"A256GCM"</span><span class="op">)</span><span class="op">$</span><span class="va">plaintext</span><span class="op">)</span></span>
