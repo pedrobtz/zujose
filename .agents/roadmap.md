@@ -63,7 +63,7 @@ built with.
 | 9 | [EC and X25519](#stage-9--ec-and-x25519) | quick | [#11](https://github.com/pedrobtz/zujose/issues/11) | [#26](https://github.com/pedrobtz/zujose/pull/26) | 2026-11-03 |
 | 10 | [Documentation](#stage-10--documentation) | quick | [#12](https://github.com/pedrobtz/zujose/issues/12) | [#31](https://github.com/pedrobtz/zujose/pull/31) | 2026-11-03 |
 | 11 | [Full CI](#stage-11--full-ci) | full | [#13](https://github.com/pedrobtz/zujose/issues/13) | [#32](https://github.com/pedrobtz/zujose/pull/32) | 2026-11-03 |
-| 12 | [v0.1.0 readiness](#stage-12--v010-readiness) | full | [#14](https://github.com/pedrobtz/zujose/issues/14) | | |
+| 12 | [v0.1.0 readiness](#stage-12--v010-readiness) | full | [#14](https://github.com/pedrobtz/zujose/issues/14) | [#157](https://github.com/pedrobtz/zujose/pull/157) | |
 
 ## Stage 0 — Package identity
 
@@ -567,6 +567,23 @@ primitive zujose uses; zero vectors skip.
   CRAN at the required version.
 - The zero-skip leg passes.
 - A full-profile r-actions run is green on the release commit.
+
+**Deviation, 2026-12-18.** CRAN deferred 2026-12-18; r-universe first. The
+first release goes to r-universe from `main`, and CRAN submission is optional
+and later. Skipped exit criteria:
+
+- No `Remotes:` field, and every `Imports:` package on CRAN: skipped.
+  `Remotes: pedrobtz/zuutf` stays, since `zuutf` 0.1.0 is on r-universe, not
+  CRAN. `zucrypt (>= 0.1.1)` is on CRAN.
+- The CRAN submission and the CRAN remote checks about dependencies not on
+  CRAN: skipped. `cran-comments.md` stays accurate and is not used until a
+  submission.
+- No tag and no GitHub release at this stage.
+
+Kept: `Version: 0.1.0` with its `NEWS.md` heading, `devtools::document()`,
+`devtools::check()` at 0 errors, 0 warnings and 0 notes beyond "New
+submission", `devtools::test(shuffle = TRUE)`, accurate docs, and a green
+full-profile run on the release commit.
 
 **Design.** §11.2, §14.
 

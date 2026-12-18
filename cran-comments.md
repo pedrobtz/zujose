@@ -2,10 +2,9 @@
 
 This is a new submission.
 
-<!-- Before submitting (release gate, design §11.2): zuutf is on CRAN,
-`Remotes:` is dropped from DESCRIPTION, and the version is 0.1.0. zucrypt
-(>= 0.1.1) is on CRAN since 2026-12-01. Fill in the full-run link below on
-the release commit. -->
+<!-- CRAN deferred 2026-12-18; r-universe first. Before a CRAN submission
+(release gate, design §11.2): zuutf is on CRAN, `Remotes:` is dropped from
+DESCRIPTION, and the full-run link below is filled in on the release commit. -->
 
 ## R CMD check results
 
@@ -26,7 +25,7 @@ The checks run on GitHub Actions through the reusable workflows of
 * Ubuntu, R release, without Suggests (`_R_CHECK_FORCE_SUGGESTS_=false`),
   and with `--no-long-double`
 
-Full run on the release commit: <!-- link -->
+Full run on the release commit: <!-- link, when submitting to CRAN -->
 
 ## Method references
 
