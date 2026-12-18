@@ -47,12 +47,12 @@ which reads PEM.
 key <- jwk_generate("RSA")
 cat(jwk_pem(key))
 #> -----BEGIN PUBLIC KEY-----
-#> MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1PfJVa6KETR1vTzsp98U
-#> YTfujuMXQGmijkXWtS4wOMva4+DSOBc94ONi9rIfMXfo6G9KlSalSjJUuS2fTw/x
-#> ZsXgE611G1BJG2e1wqex1+stufAzo1aNT376y9lHjsHujlTJIlOxSTGwcM/L5Zjc
-#> lHggW9G89UhoGdBmyl5Fe6735qWEYj9igsEZbhc8kiCcNRAGX6dxM1SmrdZpsMrT
-#> iaa+8RMUPX+S5lxyHKaMssEOMbI1AQHZJfRyy0Csf6l/i5J0D+RtFoqmqlogfWUp
-#> mBqBhyD+FeYhfT+LMjNxUIPtHLSaaQYere28y7ns1TY1Dvwjxr/ZqMBRIHYejVLT
-#> zwIDAQAB
+#> MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt7qqU2GYOoktb75w2t3z
+#> aXKLMhjYeZTKIIEM8nvKyZ2RQn/PGr0baa82gm3jusYsXiwpts2g80fzoP9edikO
+#> tO41EFuhFy8uxomhlGMuZwGNwZqXsrINZoao5ZdiqEF0ULc+X5ulchYFAXpxcG4/
+#> /NSCTYMdxEYCFFPhlFEdeFuSdHsZsz9e1ioTg3O7YsDaBiAxHjlDb6yBbElPlKWH
+#> +9OcD2T0lCA9x/O7QDGDuU3ccLaBpy8WdezH4Ui0tWYJX/2hRiAHGXNzaXvrB6iV
+#> 1bDe0YiIOyqv1di4l55/cNPQYyD8aKXr727VqJ0UhExK5iEeMNXa+f1uAsAtvbjE
+#> WwIDAQAB
 #> -----END PUBLIC KEY-----
 ```

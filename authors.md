@@ -10,13 +10,12 @@ Source:
 [`DESCRIPTION`](https://github.com/pedrobtz/zujose/blob/main/DESCRIPTION)
 
 Baltazar P (2026). *zujose: Sign, Verify, Encrypt and Decrypt JSON Web
-Tokens*. R package version 0.0.0.9000,
-<https://github.com/pedrobtz/zujose>.
+Tokens*. R package version 0.1.0, <https://github.com/pedrobtz/zujose>.
 
     @Manual{,
       title = {zujose: Sign, Verify, Encrypt and Decrypt JSON Web Tokens},
       author = {Pedro Baltazar},
       year = {2026},
-      note = {R package version 0.0.0.9000},
+      note = {R package version 0.1.0},
       url = {https://github.com/pedrobtz/zujose},
     }

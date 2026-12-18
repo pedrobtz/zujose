@@ -88,6 +88,6 @@ jwt_decode(jwt, key, algorithms = "HS256", audience = "api")
 #> <jwt_claims> verified HS256, key "k1"
 #>   sub: "u1"
 #>   aud: "api"
-#>   exp: 2026-12-08 16:47:13 UTC
-#>   iat: 2026-12-08 15:47:13 UTC
+#>   exp: 2026-12-18 15:39:09 UTC
+#>   iat: 2026-12-18 14:39:09 UTC
 ```

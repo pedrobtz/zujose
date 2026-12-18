@@ -56,5 +56,5 @@ tryCatch(
     paste("expired at", format(e$time, tz = "UTC"))
   }
 )
-#> [1] "expired at 2026-12-08 15:45:14"
+#> [1] "expired at 2026-12-18 14:37:09"
 ```

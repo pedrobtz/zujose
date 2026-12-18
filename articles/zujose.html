@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">zujose</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -125,7 +125,7 @@ elliptic-curve keys on P-256, P-384, P-521 and X25519:</p>
 only the public part unless you ask for the private one:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/jwk_json.html">jwk_json</a></span><span class="op">(</span><span class="va">signer</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"qSzaZAOilgaSZ8n1YfmtSeKGKvSxOBghxfubbC_TGUg\",\"y\":\"qAiXfIkB7BkorVP3tPIiNi3Fj6hhrmr8xmU6vyNJ6Xg\",\"kid\":\"ec-1\",\"alg\":\"ES256\"}"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"pnbbyax-ZcuAgTU5us4d1GM8VM9sRMXI6dDInM2BFQk\",\"y\":\"IfjSPR0tf9EsBRrDsH3ER5QGgccHb5yRZhsnBYKtm8E\",\"kid\":\"ec-1\",\"alg\":\"ES256\"}"</span></span></code></pre></div>
 <p>A key set holds several keys. Its JWK Set text is what an identity
 provider publishes, and what a client reads to verify the provider’s
 tokens:</p>
@@ -136,7 +136,7 @@ tokens:</p>
 <span><span class="co">#&gt;   EC "ec-1" ES256</span></span>
 <span><span class="co">#&gt;   RSA "rsa-1" RS256</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="../reference/jwk_json.html">jwk_json</a></span><span class="op">(</span><span class="va">keys</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; {"keys":[{"kty":"EC","crv":"P-256","x":"qSzaZAOilgaSZ8n1YfmtSeKGKvSxOBghxfubbC_TGUg","y":"qAiXfIkB7BkorVP3tPIiNi3Fj6hhrmr8xmU6vyNJ6Xg","kid":"ec-1","alg":"ES256"},{"kty":"RSA","n":"xpUMYx2etPLds15X7T4g5wNC5WrE0yHB2DwkJ0WWD52vUIdSpK8rHeE22JS0V-c0tul5PsJCDA9YnfssPSw-MiDz8iEfSS19UFyWAONQrJ-b2qADLZYhsU-gPfhFdro7gYPpzcoEyet9pd3GmgLjBPFlIbBUyoJjaw8kgkZEA25zQeXXGCMSSE6YUDibenMFY7DuRBWMdYL67j9rhdRR-_d2WtHu79y49QllNDjlZhXwYzgB-55zrODLku_siIuaoQhnceWgPEzCuP23cAvi57w-Y6leFSuI2U_cehQAaSaqmegjKY0cAEE1_N32Y7_nqCP9fZN10JnWYFRb8g_b3w","e":"AQAB","kid":"rsa-1","alg":"RS256"}]}</span></span></code></pre></div>
+<span><span class="co">#&gt; {"keys":[{"kty":"EC","crv":"P-256","x":"pnbbyax-ZcuAgTU5us4d1GM8VM9sRMXI6dDInM2BFQk","y":"IfjSPR0tf9EsBRrDsH3ER5QGgccHb5yRZhsnBYKtm8E","kid":"ec-1","alg":"ES256"},{"kty":"RSA","n":"qk-1dsHWaMWyyJfhOD0enf_olTjS71M5NafuGe8YyewPRignYba7z2ybWbw8RoZU0RpqxKOuMqzJ9XDUj_wiZnAZTZE74_q_yzukZTvl3SIS8KAg3h3rT7xDuOP_37pQ6rBj9-8qng_GLCk2cgXcTbQycTQRKvk55PUHtA8Lt6_UfjF1P3mS7Ad1yYA9iW75z5cXUrifSrHY_k7VyGlTUPRyIKQ4snOrOY2rzl7cLtyrMYfG5DtI1ROb0pVLkc-dFAbRMgSQW_qnDsNkOrxmhbJwSrAj4WNXoidjFALg2Xgr8JJztA5BTJuAiaEkI93JGP5KROY6qyl3z5S6cm63IQ","e":"AQAB","kid":"rsa-1","alg":"RS256"}]}</span></span></code></pre></div>
 <p><code><a href="../reference/jwk_set.html">as_jwk_set()</a></code> reads that text back. A key in a set is
 picked by the <code>kid</code> in a token’s header. Two more tools help
 with naming keys: <code><a href="../reference/jwk_with_kid.html">jwk_with_kid()</a></code> names a key by its RFC
@@ -178,8 +178,8 @@ are matched when you give them:</p>
 <span><span class="co">#&gt;   iss: "https://auth.example"</span></span>
 <span><span class="co">#&gt;   sub: "user-17"</span></span>
 <span><span class="co">#&gt;   aud: "orders-api"</span></span>
-<span><span class="co">#&gt;   exp: 2026-12-08 15:57:21 UTC</span></span>
-<span><span class="co">#&gt;   iat: 2026-12-08 15:47:21 UTC</span></span></code></pre></div>
+<span><span class="co">#&gt;   exp: 2026-12-18 14:49:16 UTC</span></span>
+<span><span class="co">#&gt;   iat: 2026-12-18 14:39:16 UTC</span></span></code></pre></div>
 <p><code>claims</code> takes per-claim expectations, as a value or as a
 function that must return <code>TRUE</code>, and <code>validate</code>
 takes one function of all the claims:</p>
@@ -217,7 +217,7 @@ message:</p>
 <span>  <span class="fu"><a href="../reference/jwt_decode.html">jwt_decode</a></span><span class="op">(</span><span class="va">expired</span>, <span class="va">hmac</span>, algorithms <span class="op">=</span> <span class="st">"HS256"</span><span class="op">)</span>,</span>
 <span>  zujose_expired_error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"expired at"</span>, <span class="va">e</span><span class="op">$</span><span class="va">time</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "expired at 2026-12-08 14:47:21"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "expired at 2026-12-18 13:39:16"</span></span></code></pre></div>
 <p>A token signed with an algorithm you did not allow is a policy error,
 raised before any cryptography is done:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
@@ -347,8 +347,8 @@ verifies nothing:</p>
 <span><span class="co">#&gt;   iss: "https://auth.example"</span></span>
 <span><span class="co">#&gt;   sub: "user-17"</span></span>
 <span><span class="co">#&gt;   aud: "orders-api"</span></span>
-<span><span class="co">#&gt;   exp: 1796745441</span></span>
-<span><span class="co">#&gt;   iat: 1796744841</span></span>
+<span><span class="co">#&gt;   exp: 1797605356</span></span>
+<span><span class="co">#&gt;   iat: 1797604756</span></span>
 <span><span class="co">#&gt; Signature: 64 bytes</span></span></code></pre></div>
 <p>Its result is classed <code>jose_unverified</code> and says so. Use
 it to decide which key or policy to apply, never to decide whether to

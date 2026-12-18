@@ -113,7 +113,7 @@ password-protected token's only defense against offline guessing.
 key <- jwk_generate("oct", alg = "A128KW", kid = "kek")
 token <- jwe_encrypt("secret", key)
 token
-#> [1] "eyJhbGciOiJBMTI4S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2Iiwia2lkIjoia2VrIn0.K7kgQhHmfdtaSGtt-nBW59aa8r48kIow6SGbhpfePnF4oUmCzjfFDw.Zjp6Nv9ZL_xiu0cRLOkozw.VGHqGAh8n8HqchHTA7yvbw.9uD-qw0h-974ZIXBhw1-tg"
+#> [1] "eyJhbGciOiJBMTI4S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2Iiwia2lkIjoia2VrIn0.oRN4jbuz6TissIheAWQGiQzHElyfGmtBG6zZ_gOSUNsk8Z9buyHdiQ.nPnuZ18JexFCU4VSiElWAQ.jXHZlWWo_nzAu2x9rIjQPQ.9G7KBgvx6UtY_J5KTPx_sQ"
 jwe_decrypt(token, key, algorithms = "A128KW", encryptions = "A128CBC-HS256")
 #> <jwe_decrypted> A128KW with A128CBC-HS256, key "kek"
 #> Header:

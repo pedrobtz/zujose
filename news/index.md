@@ -1,6 +1,6 @@
 # Changelog
 
-## zujose 0.0.0.9000
+## zujose 0.1.0
 
 - zujose requires zucrypt (\>= 0.1.1), now on CRAN, which provides every
   primitive zujose uses.
