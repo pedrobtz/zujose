@@ -43,12 +43,22 @@ practices.
 
 ## Installation
 
-zujose is not on CRAN yet. Install the development version from GitHub,
-which also installs zuutf from GitHub until it is on CRAN:
+zujose is on [r-universe](https://pedrobtz.r-universe.dev/zujose).
+Install it, with its dependencies, from there:
+
+``` r
+install.packages(
+  "zujose",
+  repos = c("https://pedrobtz.r-universe.dev", "https://cloud.r-project.org")
+)
+```
+
+Or with pak:
 
 ``` r
 # install.packages("pak")
-pak::pak("pedrobtz/zujose")
+pak::repo_add(pedrobtz = "https://pedrobtz.r-universe.dev")
+pak::pak("zujose")
 ```
 
 ## Usage
