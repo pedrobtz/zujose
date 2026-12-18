@@ -37,9 +37,10 @@ Asymmetric keys stay JWK members; `rsa_crypt_key()` and `ec_crypt_key()`
 build the zucrypt key for each operation. Stage 10 added the README, the
 pkgdown articles (Get started, migrating from `jose`, the JWKS resolver)
 and the JWE oracle. Next is Stage 11, Full CI. The
-roadmap in `.agents/roadmap.md` takes it to v0.1.0. The design's release
-gate (§11.2) holds the CRAN submission until `zuutf` is on CRAN, after
-which `Remotes: pedrobtz/zuutf` goes. `Imports` requires `zucrypt (>=
+roadmap in `.agents/roadmap.md` takes it to v0.1.0. Stage 12 set `Version: 0.1.0`. CRAN is deferred (2026-12-18) and the
+first release goes to r-universe from `main`, so `Remotes: pedrobtz/zuutf`
+stays until `zuutf` is on CRAN and a CRAN submission is planned (design
+§11.2). `Imports` requires `zucrypt (>=
 0.1.1)`, on CRAN since 2026-12-01, which carries every primitive zujose
 uses, so no algorithm depends on the installed zucrypt and nothing checks
 its version (#47). The one key zujose reads but cannot use is an `OKP`
