@@ -13,6 +13,8 @@ on:
       cases:
         description: Cases to generate
         default: "10000"
+  schedule:
+    - cron: "23 6 * * 6"
 
 name: fuzz
 

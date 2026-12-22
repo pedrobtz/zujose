@@ -312,6 +312,13 @@ slowing roadmaps down, so:
 - Locally, run `gctorture(TRUE)` on the code a C change touches when it is
   cheap; the full run is the authority.
 
+Main is checked weekly: `R-CMD-check.yaml`, `coverage.yaml`, `fuzz.yaml` run
+on Saturdays between 06:13 and 06:23 UTC, five minutes apart, in the
+package's own slot of the portfolio's weekend window. The `schedule:`
+triggers were removed on 2026-11-15, while the repository was private and
+Actions minutes were metered, and restored on 2026-12-22 now that it is
+public.
+
 ## Commits and pull requests
 
 Short, imperative, sentence-case commit subjects, optionally scoped. Keep each
