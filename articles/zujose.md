@@ -76,7 +76,7 @@ private one:
 ``` r
 
 jwk_json(signer)
-#> [1] "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"1SWCzvMaOpvvvCj5SXDH9_fDJUKYSueW4dH2q4BQ8ko\",\"y\":\"YA_ZHQXc6U1D_bLS69sZQzF8z7SaDgQ2zPRt2-BsoYA\",\"kid\":\"ec-1\",\"alg\":\"ES256\"}"
+#> [1] "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"fm4ZVInqhd3d_3Sdxts4FUy1HhWFCSJc2ZRqv-KARtU\",\"y\":\"lOUJzZfwtn_2ElJ7rqrYEoa_kSOj8HZ9_D7WISjIL4k\",\"kid\":\"ec-1\",\"alg\":\"ES256\"}"
 ```
 
 A key set holds several keys. Its JWK Set text is what an identity
@@ -91,7 +91,7 @@ keys
 #>   EC "ec-1" ES256
 #>   RSA "rsa-1" RS256
 cat(jwk_json(keys))
-#> {"keys":[{"kty":"EC","crv":"P-256","x":"1SWCzvMaOpvvvCj5SXDH9_fDJUKYSueW4dH2q4BQ8ko","y":"YA_ZHQXc6U1D_bLS69sZQzF8z7SaDgQ2zPRt2-BsoYA","kid":"ec-1","alg":"ES256"},{"kty":"RSA","n":"v2y1XtqeZklmKfNOvKxRdWMuuoQ70aC4k9MXsao4tIFqE2PRMyQvb_amfpb8aTHdsf49l4Q3H3WExF0eGqpwrUenqqDICMJx1JvYXWy2wEqbpfGoNRz8qa84IpuOeSee4hqPWgJT8AbENJUA9h3JEsMM3HZYEmuutvY6ensU0oL8X_cWDxXx7eGVCXuBhxR8Gs9CJ7s4k0xF257NLVGNhAaMzrNYcC7jjmxVeIuayQBjT7513hartLX0fJRQmsrEtHji1uS-0FW_Y9gXGgZhLjNsiMEq_-N4uLrA_LMIEHzMfHWEB1LMHpUDfw3NNz6FZFmuClHjSOZduiLVG09j1Q","e":"AQAB","kid":"rsa-1","alg":"RS256"}]}
+#> {"keys":[{"kty":"EC","crv":"P-256","x":"fm4ZVInqhd3d_3Sdxts4FUy1HhWFCSJc2ZRqv-KARtU","y":"lOUJzZfwtn_2ElJ7rqrYEoa_kSOj8HZ9_D7WISjIL4k","kid":"ec-1","alg":"ES256"},{"kty":"RSA","n":"qWXVPZG7aCwMIgCPHOU98qZtfucmzxMSeWFhQlQSwq64r-7nblkDccA4nWHP7kwaF9x9-FCh5aPxxTsaEkY1S4uFeFP6_t8rmv_XjU9ZEBxZOswnB85h8sUH4Tf6AG8KdD7OByGYAZRBwWObHNHJRUD1HzV92O2QySzPfBduH1XndV6UPSdYBkzOW-ulZ5B1Vy8xjNm10yFUZmNI-gmKzFNPiYziULnzuYQAzK00Oc4_E2QFVD-iddSvwpJ72Po5MGamy8B2CN3axalExy0_1bbFU7NuuRXKzcU6dH6BYZqbYmdsL6UGNQqB4OFG2BLQk9iZAYBkEVwCdxvDpJchwQ","e":"AQAB","kid":"rsa-1","alg":"RS256"}]}
 ```
 
 [`as_jwk_set()`](https://pedrobtz.github.io/zujose/reference/jwk_set.md)
@@ -144,8 +144,8 @@ claims
 #>   iss: "https://auth.example"
 #>   sub: "user-17"
 #>   aud: "orders-api"
-#>   exp: 2026-12-18 14:57:26 UTC
-#>   iat: 2026-12-18 14:47:26 UTC
+#>   exp: 2026-12-22 22:26:43 UTC
+#>   iat: 2026-12-22 22:16:43 UTC
 ```
 
 `claims` takes per-claim expectations, as a value or as a function that
@@ -191,7 +191,7 @@ tryCatch(
   jwt_decode(expired, hmac, algorithms = "HS256"),
   zujose_expired_error = function(e) paste("expired at", e$time)
 )
-#> [1] "expired at 2026-12-18 13:47:26"
+#> [1] "expired at 2026-12-22 21:16:43"
 ```
 
 A token signed with an algorithm you did not allow is a policy error,
@@ -362,8 +362,8 @@ jose_peek(jwt)
 #>   iss: "https://auth.example"
 #>   sub: "user-17"
 #>   aud: "orders-api"
-#>   exp: 1797605846
-#>   iat: 1797605246
+#>   exp: 1797978403
+#>   iat: 1797977803
 #> Signature: 64 bytes
 ```
 
