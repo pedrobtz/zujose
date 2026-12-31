@@ -104,7 +104,7 @@ key
 # A key encryption key, named by its thumbprint.
 jwk_with_kid(jwk_generate("oct", alg = "A256KW"))
 #> <jwk> oct, 256 bits
-#>   kid "ltBbQKXZeuXDdRqez4wTJZlSvgJKG17jeuG6L-kYnww"
+#>   kid "43L_0RQ84RnMCbDk1hGcFEb3ZAVilaAH0KzAZJ__FdQ"
 #>   alg A256KW
 #>   private: yes (not shown)
 ```
